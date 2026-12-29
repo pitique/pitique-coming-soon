@@ -1,323 +1,342 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pitique Utrecht · Binnenkort open</title>
-<meta name="description" content="Een kleine pilatesstudio in een werfkelder aan de Oudegracht in Utrecht. Binnenkort open.">
-<meta name="theme-color" content="#CFD9FF">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Pitique Utrecht · Binnenkort open">
-<meta property="og:description" content="Een kleine pilatesstudio in een werfkelder aan de Oudegracht.">
-<meta property="og:locale" content="nl_NL">
-<link rel="icon" href="icon.png" type="image/png">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family=josefin-slab:400,600|jost:400&display=swap">
-<style>
-:root {
-  /* huisstijl */
-  --blue: #CFD9FF; --cream: #FAF6EE; --sand: #EDE8E0;
-  --ink: #2F2E2B; /* de inkt van de stempel */
-  --slab: "Josefin Slab", "Rockwell", "Courier New", serif;
-  --sans: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
-  --pad: clamp(1.25rem, 4vw, 3.25rem);
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-/* show one language at a time */
-html[lang="nl"] body [lang="en"], html[lang="en"] body [lang="nl"] { display: none; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PITIQUE — Coming Soon · Boutique Reformer Pilates Utrecht</title>
+  <meta name="description" content="Pitique Boutique Reformer Pilates opent binnenkort in een monumentale UNESCO werfkelder in Utrecht Centrum. Gerund door twee zussen. Plant the seed." />
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  max-width: 1320px;
-  margin-inline: auto;
-  padding-inline: var(--pad);
-  background: var(--blue);
-  color: var(--ink);
-  font: 400 1.0625rem/1.65 var(--sans);
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; }
-p, h1 { margin: 0; }
-:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+  <!-- =====================================================================
+       TYPOGRAFIE: NEULIS SANS (KOP) & ALGA (ONDERTEKST)
+       - Heb je een Adobe Fonts (Typekit) project met Neulis Sans & Alga?
+         Plak hieronder je Typekit-link, bijv.:
+         <link rel="stylesheet" href="https://use.typekit.net/JOUW_KIT_ID.css">
+       - Of plaats lokale .woff2 bestanden in een map /fonts (zie @font-face in CSS).
+       - Hieronder laden we Figtree (800/900), Plus Jakarta Sans (800), Newsreader
+         & Playfair Display mee als directe web-fallbacks voor extra krachtige koppen
+         en verfijnde serif-ondertekst.
+       ===================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
 
-header { display: flex; align-items: flex-start; justify-content: space-between; padding: 1.5rem 0 1rem; }
-.brand img { display: block; width: auto; height: clamp(104px, 15svh, 140px); }
-.switch { display: flex; gap: .2rem; }
-.switch button {
-  min-width: 2.5rem; min-height: 2.5rem; padding: 0; border: 0; background: none; cursor: pointer;
-  font: inherit; font-size: .75rem; letter-spacing: .14em; color: var(--ink);
-}
-.switch button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+  <!-- Tailwind CSS CDN voor responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-main { display: grid; grid-template-columns: 7fr 5fr; gap: var(--pad); align-items: center; padding-block: 0 1.5rem; }
-.soon { font: 600 clamp(1.4rem, 1.9vw, 1.8rem)/1.2 var(--slab); }
-h1 {
-  margin-top: 1.2rem;
-  font: 400 clamp(2.9rem, min(8.2vw, 14.5svh), 8rem)/.92 var(--slab);
-  letter-spacing: -.035em;
-}
-.lead { max-width: 29rem; margin-top: 2rem; font-size: clamp(1.05rem, 1.25vw, 1.18rem); }
+  <!-- =====================================================================
+       PITIQUE COMING SOON STYLESHEET
+       (Kan bij export voor je eigen hosting 1-op-1 in css/coming-soon.css)
+       ===================================================================== -->
+  <style>
+    /* Optioneel: Lokale @font-face koppeling wanneer je eigen .woff2 bestanden uploadt
+    @font-face {
+      font-family: 'Neulis Sans';
+      src: local('Neulis Sans'), local('NeulisSans-ExtraBold'), local('NeulisSans-Bold'),
+           url('fonts/NeulisSans-ExtraBold.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Alga';
+      src: local('Alga'), local('Alga-Regular'),
+           url('fonts/Alga-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    */
 
-.oval { justify-self: end; width: min(100%, 520px, calc((100svh - 11rem) * .77)); min-width: 270px; margin-top: -7rem; }
-.oval svg { display: block; width: 100%; height: auto; overflow: visible; }
+    :root {
+      /* Kleurenpalet Pitique — Coming Soon (Geen antraciet of zwart) */
+      --bg-periwinkle: #cfd9ff;
+      --white: #ffffff;
+      --accent-ivory: #faf6ee;
+      --btn-brown: #5C4234;
+      --btn-brown-hover: #473226;
+      --btn-brown-active: #3B291F;
+      --frame-white: rgba(255, 255, 255, 0.45);
 
-footer {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2.5rem;
-  padding: 1.3rem 0 1.6rem; border-top: 1.5px solid var(--cream);
-  font-size: .95rem; color: var(--ink);
-}
-.contact { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
-.contact:empty { display: none; }
-footer a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
-footer a:hover { text-decoration-thickness: 2px; }
+      /* Gevraagde lettertypes met native local() + Adobe Fonts slugs + zorgvuldige web-fallbacks */
+      --font-heading: 'Neulis Sans', 'neulis-sans', 'Figtree', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Alga', 'alga', 'Newsreader', 'Playfair Display', Georgia, serif;
+    }
 
-.ripples { animation: drift 8s ease-in-out infinite alternate; }
-.glint { animation: shimmer 3.5s ease-in-out infinite alternate; }
-.duck { animation: bob 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes drift { to { transform: translateX(-14px); } }
-@keyframes shimmer { from { opacity: .45; } }
-@keyframes bob { 50% { transform: translate(-4px, 1.5px) rotate(-1.5deg); } }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    /* STRIKTE GEOMETRIE: 0px afronding overal (100% strakke 90-graden hoeken) */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
 
-@media (max-width: 820px) {
-  main { grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-block: 2rem 3rem; }
-  h1 { font-size: clamp(3rem, 19.5vw, 8rem); }
-  .oval { justify-self: center; width: min(100%, 400px); margin-top: 0; }
-  footer { flex-direction: column; }
-}
-</style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-periwinkle);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    .font-neulis {
+      font-family: var(--font-heading);
+    }
+
+    .font-alga {
+      font-family: var(--font-body);
+    }
+
+    /* Hoofdkop in Neulis Sans — Puur wit, veel groter en dikker */
+    .hero-headline {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(3.5rem, 8.2vw, 7.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    /* Tweezinnige introductie in Alga — Puur wit en groter */
+    .intro-alga {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.18rem, 1.8vw, 1.48rem);
+      line-height: 1.65;
+      color: var(--white);
+    }
+
+    /* Architectonisch buitenkader (1px zacht wit) */
+    .poster-frame {
+      position: relative;
+      border: 1px solid var(--frame-white);
+    }
+
+    /* Subtiele witte 90-graden hoek-accenten op het poster-kader */
+    .corner-tick {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: var(--white);
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    /* Strakke rechthoekige nieuwsbrief-invoer & warme boutique bruine knop */
+    .signup-input {
+      background-color: var(--accent-ivory);
+      color: var(--btn-brown-hover);
+      border: 1px solid var(--white);
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .signup-input::placeholder {
+      color: rgba(92, 66, 52, 0.62);
+      font-weight: 500;
+    }
+
+    .signup-input:focus {
+      outline: none;
+      background-color: var(--white);
+      border-color: var(--btn-brown);
+    }
+
+    .signup-btn {
+      background-color: var(--btn-brown);
+      color: var(--white);
+      border: 1px solid var(--btn-brown);
+      font-family: var(--font-heading);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .signup-btn:hover {
+      background-color: var(--btn-brown-hover);
+      border-color: var(--btn-brown-hover);
+      color: var(--white);
+    }
+
+    .signup-btn:active {
+      background-color: var(--btn-brown-active);
+      border-color: var(--btn-brown-active);
+    }
+
+    /* Rustige, gelaagde binnenkomst-animatie */
+    @keyframes calmReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stagger-1 { animation: calmReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    .stagger-2 { animation: calmReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+    .stagger-3 { animation: calmReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both; }
+    .stagger-4 { animation: calmReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both; }
+    .stagger-5 { animation: calmReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
+  </style>
 </head>
-<body>
+<body class="selection:bg-[#5C4234] selection:text-[#ffffff]">
 
-<header>
-  <div class="brand"><img src="logo.png" width="304" height="402" alt="Pitique"></div>
-  <div class="switch" role="group" aria-label="Taal / Language">
-    <button type="button" data-set="nl" aria-label="Nederlands" aria-pressed="true">NL</button>
-    <button type="button" data-set="en" aria-label="English" aria-pressed="false">EN</button>
-  </div>
-</header>
+  <!-- =====================================================================
+       VOLLEDIGE VIEWPORT EDITORIAL POSTER LAYOUT OP #cfd9ff
+       ===================================================================== -->
+  <div class="min-h-screen w-full p-3.5 sm:p-6 md:p-8 flex flex-col">
 
-<main>
-  <div>
-    <p class="soon"><span lang="nl">Binnenkort open</span><span lang="en">Opening soon</span></p>
-    <h1>Boutique<br>pilates<br>experience</h1>
-    <p class="lead">
-      <span lang="nl">In een werfkelder aan de Oudegracht, pal aan het water, maken we een kleine pilatesstudio klaar. Nog even geduld.</span>
-      <span lang="en">In a wharf cellar on the Oudegracht, right by the water, we’re getting a small pilates studio ready. Not long now.</span>
-    </p>
-  </div>
-  <div class="oval">
-    <svg viewBox="0 0 400 520" role="img" aria-label="Tekening van de werfkelder aan de Oudegracht">
+    <!-- Subtiel 1px wit architectonisch kader rondom de hele pagina -->
+    <main class="poster-frame flex-1 w-full flex flex-col justify-between px-5 sm:px-10 md:px-16 py-7 sm:py-10">
+
+      <!-- Fijne 90-graden witte hoekmarkeringen -->
+      <span class="corner-tick top-0 left-0 border-t border-l" aria-hidden="true"></span>
+      <span class="corner-tick top-0 right-0 border-t border-r" aria-hidden="true"></span>
+      <span class="corner-tick bottom-0 left-0 border-b border-l" aria-hidden="true"></span>
+      <span class="corner-tick bottom-0 right-0 border-b border-r" aria-hidden="true"></span>
+
+      <!-- =================================================================
+           1. BOVENAAN IN HET MIDDEN: WIT HANDGETEKEND PITIQUE STEMPEL-LOGO
+           ================================================================= -->
+      <header class="w-full flex flex-col items-center justify-center pt-1 sm:pt-2 stagger-1">
+        <div aria-label="Pitique Boutique Reformer Pilates" class="inline-flex flex-col items-center">
+          <!--
+            LOKALE MAP / EIGEN PNG GEBRUIKEN:
+            Wanneer je deze pagina op je pc of hosting plaatst, kun je de <svg>...</svg>
+            hieronder desgewenst vervangen door jullie witte PNG-logo met transparante achtergrond:
+            <img src="images/Logo pitique-wit_2.png" alt="Pitique" class="h-[98px] sm:h-[108px] w-auto" />
+          -->
+          <svg
+            viewBox="0 0 235 315"
+            class="h-[96px] sm:h-[108px] w-auto"
+            role="img"
+            aria-label="Pitique wit ovaal stempellogo"
+          >
             <defs>
-              <clipPath id="h-oval"><ellipse cx="200" cy="260" rx="187" ry="247"/></clipPath>
-              <filter id="h-stamp" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>
-              <pattern id="h-brk" width="24" height="14" patternUnits="userSpaceOnUse">
-                <path d="M0 .5h24M0 7.5h24M.5 0v7M12.5 7v7" fill="none" stroke="#2F2E2B" stroke-opacity=".3" stroke-width=".8"/>
-              </pattern>
-              <radialGradient id="h-fade">
-                <stop offset="0" stop-color="#fff"/>
-                <stop offset=".5" stop-color="#fff" stop-opacity=".75"/>
-                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-              </radialGradient>
-              <mask id="h-m1"><ellipse cx="62" cy="262" rx="62" ry="32" fill="url(#h-fade)"/></mask>
-              <mask id="h-m2"><ellipse cx="352" cy="372" rx="52" ry="30" fill="url(#h-fade)"/></mask>
-              <mask id="h-m3"><ellipse cx="350" cy="242" rx="40" ry="18" fill="url(#h-fade)"/></mask>
-              <linearGradient id="h-glow" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#FFFFFF"/>
-                <stop offset="1" stop-color="#F6EEDD"/>
-              </linearGradient>
-              <radialGradient id="h-lamp">
-                <stop offset="0" stop-color="#FFFDF6" stop-opacity=".95"/>
-                <stop offset="1" stop-color="#FFFDF6" stop-opacity="0"/>
-              </radialGradient>
+              <!-- Subtiel organisch handgetekend lijnkarakter zoals het echte Pitique stempellogo -->
+              <filter id="pitique-handdrawn-white" x="-8%" y="-8%" width="116%" height="116%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" result="grain" />
+                <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.65" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
             </defs>
-            <g clip-path="url(#h-oval)">
-            <g transform="translate(0 14)">
-            <rect y="-20" width="400" height="24" fill="#CFD9FF"/>
 
-            <!-- sky -->
-            <rect width="400" height="214" fill="#FAF6EE"/>
+            <g
+              filter="url(#pitique-handdrawn-white)"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <!-- Handgetekende verticale ovaal (verhouding ca. 235:315, pure witte lijn) -->
+              <path
+                d="M 119 18 C 178 19, 214 75, 215 158 C 216 242, 175 296, 116 297 C 58 296, 20 239, 20 159 C 20 76, 61 17, 119 18 Z"
+                stroke-width="8.8"
+              />
 
-            <!-- tree trunks on the street -->
-            <path d="M51 206C53 170 49 130 55 92h10c2 40-2 78 2 114Z" fill="#EDE8E0" stroke="#2F2E2B" stroke-width="1.1"/>
+              <!-- Handgetekende witte hoofdletters P - I - T - I - Q - U - E met open ademruimte tussen E en P (~9:30u - 10:30u) -->
+              <g stroke-width="8.2">
+                <!-- P (linksboven ~11:00u, licht gekanteld) -->
+                <g transform="translate(83, 66) rotate(-25)">
+                  <path d="M -9 17 L -9 -17 M -9 -17 C 8 -17, 14 -10, 14 -3.5 C 14 3.5, 8 8.5, -9 7" />
+                </g>
 
-            <!-- canopy -->
-            <path d="M0 0h400v96c-3 12-29 26-32 14c-2 12-22 6-24-6c-3 14-23 30-26 16c-3 14-23 2-26-12c-3 14-27 22-30 8c-2 12-22 0-24-12c-3 16-29 30-32 14c-3 14-25 2-28-12c-3 12-25 22-28 10c-2 10-20-2-22-12c-3 14-25 24-28 10c-3 12-23 0-26-12c-3 14-25 24-28 10c-2 12-22 0-24-12c-2 10-20 14-22 4Z" fill="#CFD9FF" stroke="#2F2E2B" stroke-width="1.1" stroke-linejoin="round"/>
-            <g fill="none" stroke="#2F2E2B" stroke-opacity=".42" stroke-width=".9" stroke-linecap="round">
-              <path d="M18 86c6-12 24-14 32-4M62 70c8-14 30-14 38-2M118 88c6-12 26-14 34-2M150 58c8-14 32-14 40 0M206 84c6-12 26-12 32 0M244 62c8-14 30-14 38 0M298 88c6-12 24-12 30 0M330 66c8-14 30-14 38 0M96 40c6-10 22-10 28 0M190 30c6-10 22-10 28 0M276 36c6-10 22-10 28 0"/>
-              <path d="M44 104c4-6 10-6 14 0M140 108c4-6 10-6 14 0M232 102c4-6 10-6 14 0M330 110c4-6 10-6 14 0" stroke-opacity=".3"/>
-            </g>
-            <g fill="none" stroke="#2F2E2B" stroke-width=".9" stroke-linecap="round">
-              <path d="M126 112c1 9-1 18 2 28M210 116c-1 8 1 15-1 24M292 110c2 8 0 14 2 22"/>
-            </g>
-            <g fill="#AEBBF2" stroke="#2F2E2B" stroke-width=".7">
-              <ellipse cx="124" cy="124" rx="4.5" ry="1.8" transform="rotate(-50 124 124)"/>
-              <ellipse cx="130" cy="131" rx="4.5" ry="1.8" transform="rotate(50 130 131)"/>
-              <ellipse cx="125" cy="139" rx="4.5" ry="1.8" transform="rotate(-60 125 139)"/>
-              <ellipse cx="213" cy="126" rx="4.5" ry="1.8" transform="rotate(50 213 126)"/>
-              <ellipse cx="206" cy="134" rx="4.5" ry="1.8" transform="rotate(-50 206 134)"/>
-              <ellipse cx="290" cy="120" rx="4.5" ry="1.8" transform="rotate(-55 290 120)"/>
-              <ellipse cx="296" cy="128" rx="4.5" ry="1.8" transform="rotate(55 296 128)"/>
-            </g>
+                <!-- I (rechtsboven ~1:00u, schuin naar binnen wijzend) -->
+                <g transform="translate(154, 73) rotate(36)">
+                  <path d="M 0 -17 L 0 17" />
+                </g>
 
-            <!-- bicycle, leaning on the railing -->
-            <g fill="none" stroke="#2F2E2B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="344" y="122" width="7" height="24" rx="3.5" fill="#2F2E2B" transform="rotate(16 347.5 134)"/>
-              <circle cx="276" cy="187" r="19"/>
-              <circle cx="338" cy="187" r="19"/>
-              <circle cx="276" cy="187" r="1.6" fill="#2F2E2B"/>
-              <circle cx="338" cy="187" r="1.6" fill="#2F2E2B"/>
-              <path d="M254.3 190.8A22 22 0 0 1 296.7 179.5M316.3 179.5A22 22 0 0 1 359.7 190.8"/>
-              <path d="M300 190 291 158M300 190l-24-3M291 162l-15 25M300 190c10-8 22-22 31-32M331 152l3 12c2 8 4 16 4 23M331 152c-3-6-11-8-17-4"/>
-              <path d="M284 156c4-2 12-2 15 1" stroke-width="3"/>
-              <path d="M300 190l5 7M302 197h7"/>
-              <rect x="336" y="140" width="24" height="14" fill="#FAF6EE"/>
-              <path d="M342 140v14M348 140v14M354 140v14M334 158l4-4"/>
-            </g>
+                <!-- T (rechts ~2:30u, dwarsbalk langs buitenrand en stam naar binnen) -->
+                <g transform="translate(184, 130) rotate(78)">
+                  <path d="M -13.5 -16 L 13.5 -16 M 0 -16 L 0 17" />
+                </g>
 
-            <!-- railing -->
-            <g fill="none" stroke="#2F2E2B" stroke-linecap="round">
-              <path d="M0 180h400" stroke-width="2"/>
-              <path d="M0 199h400" stroke-width="1.1"/>
-              <path d="M4 181v25M20 181v25M36 181v25M52 181v25M68 181v25M84 181v25M100 181v25M116 181v25M132 181v25M148 181v25M164 181v25M180 181v25M196 181v25M212 181v25M228 181v25M244 181v25M260 181v25M276 181v25M292 181v25M308 181v25M324 181v25M340 181v25M356 181v25M372 181v25M388 181v25" stroke-width="1"/>
-            </g>
+                <!-- Tweede I (rechtsonder ~3:45u, bijna horizontaal naar binnen wijzend) -->
+                <g transform="translate(183, 193) rotate(98)">
+                  <path d="M 0 -17 L 0 17" />
+                </g>
 
-            <!-- coping + quay wall -->
-            <rect x="-2" y="206" width="404" height="9" fill="#FAF6EE" stroke="#2F2E2B" stroke-width="1.1"/>
-            <rect x="0" y="215" width="400" height="205" fill="#EDE8E0"/>
-            <rect x="0" y="226" width="140" height="76" fill="url(#h-brk)" mask="url(#h-m1)"/>
-            <rect x="296" y="338" width="104" height="70" fill="url(#h-brk)" mask="url(#h-m2)"/>
-            <rect x="306" y="222" width="94" height="42" fill="url(#h-brk)" mask="url(#h-m3)"/>
+                <!-- Q (rechtsonder ~5:00u, met speels handgetekend staartje) -->
+                <g transform="translate(153, 248)">
+                  <ellipse cx="0" cy="0" rx="15" ry="16.5" transform="rotate(14)" />
+                  <path d="M 3 4 L 20 17" />
+                </g>
 
-            <!-- cellar arch: glow, interior hints, glazing -->
-            <path d="M124 420V312a76 76 0 0 1 152 0v108Z" fill="url(#h-glow)"/>
-            <circle cx="176" cy="300" r="26" fill="url(#h-lamp)"/>
-            <circle cx="224" cy="300" r="26" fill="url(#h-lamp)"/>
-            <g stroke="#2F2E2B" stroke-width=".9">
-              <path d="M176 250v42M224 250v42" fill="none"/>
-              <path d="M168 300c1-10 15-10 16 0ZM216 300c1-10 15-10 16 0Z" fill="#2F2E2B"/>
-            </g>
-            <g fill="#2F2E2B" fill-opacity=".32">
-              <rect x="134" y="374" width="104" height="5"/>
-              <rect x="150" y="367" width="42" height="7" rx="2"/>
-              <path d="M236 374l12-22 3 1-11 21Z"/>
-            </g>
-            <rect x="124" y="394" width="152" height="26" fill="#C3CCF5" fill-opacity=".55"/>
-            <g fill="none" stroke="#2F2E2B" stroke-width="1.1">
-              <path d="M124 312h152M162 312v108M200 236v184M238 312v108M124 394h152"/>
-              <path d="M184 312a16 16 0 0 1 32 0"/>
-              <path d="M213.9 304 265.8 274M208 298.1 238 246.2M192 298.1 162 246.2M186.1 304 134.2 274"/>
-              <path d="M195 356v16M205 356v16" stroke-width="1.7" stroke-linecap="round"/>
-            </g>
+                <!-- U (linksonder ~7:00u, openend richting het midden / rechtsboven) -->
+                <g transform="translate(89, 246) rotate(35)">
+                  <path d="M -12 -16 L -12 4.5 C -12 14.5, -6 17.5, 0 17.5 C 6 17.5, 12 14.5, 12 4.5 L 12 -16" />
+                </g>
 
-            <!-- arch ring of brick + keystone -->
-            <path d="M108 420V312a92 92 0 0 1 184 0v108h-16V312a76 76 0 0 0-152 0v108Z" fill="#CFD9FF" stroke="#2F2E2B" stroke-width="1.1"/>
-            <path d="M207.9 236.4l-1.1-21.2h-13.6l-1.1 21.2Z" fill="#FAF6EE" stroke="#2F2E2B" stroke-width="1.1"/>
-            <path d="M273.4 292.3l15.5-4.1M265.8 274l13.9-8M253.7 258.3l11.4-11.4M238 246.2l8-13.9M219.7 238.6l4.1-15.5M180.3 238.6l-4.1-15.5M162 246.2l-8-13.9M146.3 258.3l-11.4-11.4M134.2 274l-13.9-8M126.6 292.3l-15.5-4.1M108 324h16M108 336h16M108 348h16M108 360h16M108 372h16M108 384h16M108 396h16M108 408h16M276 324h16M276 336h16M276 348h16M276 360h16M276 372h16M276 384h16M276 396h16M276 408h16" fill="none" stroke="#2F2E2B" stroke-width=".9"/>
-
-            <!-- wall lantern -->
-            <circle cx="314" cy="294" r="20" fill="url(#h-lamp)"/>
-            <g stroke="#2F2E2B" stroke-width="1.1" stroke-linejoin="round">
-              <path d="M300 297h8" fill="none"/>
-              <path d="M306 284l4-6h8l4 6Z" fill="#2F2E2B"/>
-              <rect x="307.5" y="284" width="13" height="18" fill="#FFFDF6"/>
-              <path d="M306 302h16" fill="none"/>
-            </g>
-
-            <!-- the wharf -->
-            <rect x="-2" y="420" width="404" height="14" fill="#FAF6EE" stroke="#2F2E2B" stroke-width="1.1"/>
-            <rect x="-2" y="434" width="404" height="12" fill="#EDE8E0" stroke="#2F2E2B" stroke-width="1.1"/>
-            <path d="M24 434v12M66 434v12M104 434v12M150 434v12M188 434v12M232 434v12M270 434v12M314 434v12M356 434v12M392 434v12" stroke="#2F2E2B" stroke-width=".9"/>
-
-            <!-- olive tree in a pot -->
-            <g transform="translate(20 42) scale(.9)" stroke="#2F2E2B" stroke-width="1.1" stroke-linejoin="round">
-              <path d="M64 390c-2-14 3-24-1-38M63 362c-5-6-9-8-13-14" fill="none"/>
-              <g fill="#C3CCF5" stroke-width=".8">
-                <ellipse cx="52" cy="330" rx="6.5" ry="2.6" transform="rotate(-30 52 330)"/>
-                <ellipse cx="60" cy="325" rx="6.5" ry="2.6" transform="rotate(10 60 325)"/>
-                <ellipse cx="69" cy="330" rx="6.5" ry="2.6" transform="rotate(40 69 330)"/>
-                <ellipse cx="75" cy="339" rx="6.5" ry="2.6" transform="rotate(-20 75 339)"/>
-                <ellipse cx="56" cy="339" rx="6.5" ry="2.6" transform="rotate(60 56 339)"/>
-                <ellipse cx="65" cy="341" rx="6.5" ry="2.6" transform="rotate(-40 65 341)"/>
-                <ellipse cx="47" cy="341" rx="6.5" ry="2.6" transform="rotate(20 47 341)"/>
-                <ellipse cx="71" cy="348" rx="6.5" ry="2.6" transform="rotate(30 71 348)"/>
-                <ellipse cx="58" cy="348" rx="6.5" ry="2.6" transform="rotate(-10 58 348)"/>
-                <ellipse cx="66" cy="321" rx="6.5" ry="2.6" transform="rotate(-60 66 321)"/>
-                <ellipse cx="49" cy="351" rx="6.5" ry="2.6" transform="rotate(50 49 351)"/>
-                <ellipse cx="77" cy="329" rx="6.5" ry="2.6" transform="rotate(70 77 329)"/>
-                <ellipse cx="62" cy="333" rx="6.5" ry="2.6"/>
-                <ellipse cx="54" cy="321" rx="6.5" ry="2.6" transform="rotate(30 54 321)"/>
+                <!-- E (links ~8:15u, gekanteld langs de linkerbinnenrand) -->
+                <g transform="translate(52, 184) rotate(79)">
+                  <path d="M -13 -15 L 13 -15 M -13 -15 L -13 15.5 M 0 -15 L 0 10.5 M 13 -15 L 13 15.5" />
+                </g>
               </g>
-              <path d="M46 420l4-24h28l4 24Z" fill="#AEBBF2"/>
-              <rect x="44" y="390" width="40" height="7" rx="1" fill="#AEBBF2"/>
             </g>
-
-            <!-- sandwich board -->
-            <g transform="translate(14 42) scale(.9)" stroke="#2F2E2B" stroke-width="1.1" stroke-linecap="round">
-              <path d="M318 420l4-50M346 420l-4-50" fill="none"/>
-              <rect x="314" y="368" width="36" height="42" fill="#2F2E2B"/>
-              <text x="332" y="388" text-anchor="middle" font-family="'Josefin Slab', serif" font-weight="600" font-size="10.5" fill="#FAF6EE" stroke="none">pitique</text>
-              <path d="M322 394h20" stroke="#FAF6EE" stroke-width=".6"/>
-              <text x="332" y="402.5" text-anchor="middle" font-family="Jost, sans-serif" font-size="4" letter-spacing=".5" fill="#FAF6EE" stroke="none">BINNENKORT</text>
-            </g>
-
-            <!-- water -->
-            <rect x="0" y="446" width="400" height="54" fill="#CFD9FF"/>
-            <g class="glint" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
-              <path d="M106 453h20M214 452h34M258 456h16M112 463h14M222 464h26M218 476h18M176 486h20"/>
-            </g>
-            <g class="ripples" fill="none" stroke="#8696DE" stroke-width="1.1" stroke-linecap="round">
-              <path d="M14 458h34M76 456h20M262 458h30M312 457h22M350 459h40M30 470h24M134 472h12M262 470h30M318 471h44M8 484h30M240 484h46M330 486h30M50 496h30M150 497h40M276 496h36M360 497h30"/>
-            </g>
-
-            <!-- a duck, obviously -->
-            <g transform="translate(74 -7)"><g class="duck">
-              <path d="M76 469l8 3c6-6 16-7 22-6c1-4 0-8 2-11c2-4 8-5 11-2c2 2 2 4 1 6l7 2-7 2.5c-4 .5-6 2.5-6 4.5c6 2 7 8 2 10H88c-6 0-9-4-12-9Z" fill="#FAF6EE" stroke="#2F2E2B" stroke-width="1.1" stroke-linejoin="round"/>
-              <path d="M92 472c6-3 14-2 18 2" fill="none" stroke="#2F2E2B" stroke-width=".9" stroke-linecap="round"/>
-              <circle cx="115" cy="455.5" r="1" fill="#2F2E2B"/>
-              <path d="M84 481h40" stroke="#8696DE" stroke-width="1.1" stroke-linecap="round"/>
-            </g></g>
-            </g></g>
-            <ellipse cx="200" cy="260" rx="190" ry="250" fill="none" stroke="#FAF6EE" stroke-width="13" filter="url(#h-stamp)"/>
           </svg>
+        </div>
+      </header>
+
+      <!-- =================================================================
+           2. CENTRAAL MIDDENSTUK: GROTE WITTE KOP (NEULIS SANS) & WITTE SUBTEKST (ALGA)
+           ================================================================= -->
+      <section class="my-auto py-10 sm:py-14 flex flex-col items-center text-center max-w-6xl mx-auto w-full">
+
+        <!-- Grote, dikke witte hoofdtekst in Neulis Sans -->
+        <h1 class="hero-headline lowercase stagger-2">
+          the best is yet to come..
+        </h1>
+
+        <!-- Gecorrigeerde tweezinnige Nederlandse introductie in puur wit & groter (Alga) -->
+        <p class="intro-alga max-w-[790px] mx-auto mt-7 sm:mt-9 px-2 stagger-3">
+          In een monumentale werfkelder aan de Utrechtse gracht openen wij, Rosa en Bibi, twee zussen, binnenkort onze Reformer Pilates studio. Onder onze filosofie creëren we een zachte, energieke plek zonder gepush, waar je op jouw eigen tempo opdaagt voor blijvende kracht, balans en groei.
+        </p>
+
+        <!-- Warme boutique bruine Instagram-knop (zonder e-mailformulier of mail) -->
+        <div class="mt-9 sm:mt-11 stagger-4">
+          <a
+            href="https://www.instagram.com/studio.pitique/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="signup-btn inline-flex items-center justify-center px-8 py-4"
+          >
+            Volg @studio.pitique op Instagram
+          </a>
+        </div>
+
+      </section>
+
+      <!-- =================================================================
+           3. ONDERSTE BALK: LINKS ALLEEN OUDEGRACHT 399 AAN DE WERF • UTRECHT
+           ================================================================= -->
+      <footer class="w-full border-t border-white/40 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left font-neulis text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.08em] text-white stagger-5">
+        <span>Oudegracht 399 aan de werf • utrecht</span>
+
+        <div class="flex items-center gap-5 text-white/95">
+          <a
+            href="https://www.instagram.com/studio.pitique/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:underline underline-offset-4 transition-opacity hover:opacity-85"
+          >
+            @studio.pitique
+          </a>
+        </div>
+      </footer>
+
+    </main>
   </div>
-</main>
-
-<footer>
-  <p>Oudegracht aan de Werf 399, Utrecht</p>
-  <div class="contact" id="contact"></div>
-</footer>
-
-<script>
-/* Vul in zodra ze bestaan. Leeg = niet zichtbaar op de pagina. */
-const EMAIL = '';      // bijv. 'naam@domein.nl'
-const INSTAGRAM = '';  // alleen de naam, zonder @
-
-const contact = document.getElementById('contact');
-function addLink(href, text) {
-  const a = document.createElement('a');
-  a.href = href;
-  a.textContent = text;
-  contact.append(a);
-}
-if (EMAIL) addLink('mailto:' + EMAIL, EMAIL);
-if (INSTAGRAM) addLink('https://www.instagram.com/' + INSTAGRAM + '/', '@' + INSTAGRAM);
-
-const titles = { nl: 'Pitique Utrecht · Binnenkort open', en: 'Pitique Utrecht · Opening soon' };
-const buttons = document.querySelectorAll('[data-set]');
-function setLang(lang) {
-  document.documentElement.lang = lang;
-  document.title = titles[lang];
-  buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
-}
-buttons.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.set)));
-if (new URLSearchParams(location.search).get('lang') === 'en') setLang('en');
-</script>
 </body>
 </html>

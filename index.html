@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PITIQUE — Coming Soon · Boutique Reformer Pilates Utrecht</title>
-  <meta name="description" content="Pitique Boutique Reformer Pilates opent binnenkort in een monumentale UNESCO werfkelder in Utrecht Centrum. Gerund door twee zussen. Plant the seed." />
+  <meta name="description" content="Pitique Boutique Reformer Pilates is opening soon in a monumental UNESCO wharf cellar in central Utrecht. Run by two sisters, Rosa and Bibi. Plant the seed." />
   <link rel="icon" href="icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="icon.png" />
 
@@ -54,10 +54,12 @@
       --bg-periwinkle: #cfd9ff;
       --white: #ffffff;
       --accent-ivory: #faf6ee;
-      --btn-brown: #5C4234;
+      --btn-beige: #ede8e0;
+      --btn-beige-hover: #e2dbd0;
+      --btn-brown: #5c4234;
       --btn-brown-hover: #473226;
-      --btn-brown-active: #3B291F;
       --frame-white: rgba(255, 255, 255, 0.45);
+      --frame-ivory: rgba(250, 246, 238, 0.55);
 
       /* Gevraagde lettertypes met native local() + Adobe Fonts slugs + zorgvuldige web-fallbacks */
       --font-heading: 'Neulis Sans', 'neulis-sans', 'Figtree', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -97,10 +99,84 @@
     .hero-headline {
       font-family: var(--font-heading);
       font-weight: 800;
-      font-size: clamp(3.5rem, 8.2vw, 7.6rem);
-      line-height: 0.98;
+      font-size: clamp(3.35rem, 7.6vw, 7.1rem);
+      line-height: 0.96;
       letter-spacing: -0.03em;
       color: var(--white);
+      display: block;
+      width: 100%;
+      text-align: center;
+      cursor: default;
+    }
+
+    .hero-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .hero-letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.35s ease;
+      will-change: transform;
+    }
+
+    .hero-headline.is-ready .hero-letter {
+      animation: letterSettle 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--letter-delay, 0ms) both;
+    }
+
+    .hero-word + .hero-word {
+      margin-left: 0.28em;
+    }
+
+    .hero-headline:hover .hero-letter {
+      transform: translate3d(var(--drift-x, 0px), calc(var(--drift-y, 0px) - 5px), 0);
+    }
+
+    .hero-letter:hover {
+      color: var(--accent-ivory);
+      transform: translate3d(var(--drift-x, 0px), -13px, 0) scale(1.04);
+    }
+
+    .hero-letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.35s ease;
+      will-change: transform;
+    }
+
+    .hero-headline.is-ready .hero-letter {
+      animation: letterSettle 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--letter-delay, 0ms) both;
+    }
+
+    .hero-letter--space {
+      width: 0.28em;
+    }
+
+    .hero-headline:hover .hero-letter:not(.hero-letter--space) {
+      transform: translate3d(var(--drift-x, 0px), calc(var(--drift-y, 0px) - 5px), 0);
+    }
+
+    .hero-letter:not(.hero-letter--space):hover {
+      color: var(--accent-ivory);
+      transform: translate3d(var(--drift-x, 0px), -14px, 0) scale(1.04);
+    }
+
+    @keyframes letterSettle {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(var(--drift-x, 0px), var(--drift-y, 0px), 0);
+      }
     }
 
     /* Tweezinnige introductie in Alga — Puur wit en groter */
@@ -112,10 +188,10 @@
       color: var(--white);
     }
 
-    /* Architectonisch buitenkader (1px zacht wit) */
+    /* Architectonisch buitenkader (1px zacht #faf6ee) */
     .poster-frame {
       position: relative;
-      border: 1px solid var(--frame-white);
+      border: 1px solid var(--frame-ivory);
     }
 
     /* Subtiele witte 90-graden hoek-accenten op het poster-kader */
@@ -123,8 +199,8 @@
       position: absolute;
       width: 12px;
       height: 12px;
-      border-color: var(--white);
-      opacity: 0.75;
+      border-color: var(--accent-ivory);
+      opacity: 0.8;
       pointer-events: none;
     }
 
@@ -152,8 +228,8 @@
     }
 
     .signup-btn {
-      background-color: var(--btn-brown);
-      color: var(--white);
+      background-color: var(--btn-beige);
+      color: var(--btn-brown);
       border: 1px solid var(--btn-brown);
       font-family: var(--font-heading);
       font-size: 0.76rem;
@@ -161,18 +237,21 @@
       letter-spacing: 0.15em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background-color 0.22s ease, border-color 0.22s ease;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
     }
 
     .signup-btn:hover {
-      background-color: var(--btn-brown-hover);
+      background-color: var(--btn-beige-hover);
       border-color: var(--btn-brown-hover);
-      color: var(--white);
+      color: var(--btn-brown-hover);
+      transform: translateY(-1px);
     }
 
     .signup-btn:active {
-      background-color: var(--btn-brown-active);
-      border-color: var(--btn-brown-active);
+      background-color: var(--accent-ivory);
+      border-color: var(--btn-brown-hover);
+      color: var(--btn-brown-hover);
+      transform: translateY(0);
     }
 
     /* Rustige, gelaagde binnenkomst-animatie */
@@ -192,9 +271,26 @@
     .stagger-3 { animation: calmReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both; }
     .stagger-4 { animation: calmReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both; }
     .stagger-5 { animation: calmReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-letter,
+      .hero-headline.is-ready .hero-letter,
+      .hero-headline:hover .hero-letter,
+      .hero-letter:hover,
+      .stagger-1,
+      .stagger-2,
+      .stagger-3,
+      .stagger-4,
+      .stagger-5 {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
-<body class="selection:bg-[#5C4234] selection:text-[#ffffff]">
+<body class="selection:bg-[#ede8e0] selection:text-[#5c4234]">
 
   <!-- =====================================================================
        VOLLEDIGE VIEWPORT EDITORIAL POSTER LAYOUT OP #cfd9ff
@@ -213,7 +309,7 @@
       <!-- =================================================================
            1. BOVENAAN IN HET MIDDEN: WIT HANDGETEKEND PITIQUE STEMPEL-LOGO
            ================================================================= -->
-      <header class="w-full flex flex-col items-center justify-center pt-1 sm:pt-2 stagger-1">
+      <header class="w-full flex items-center justify-center pt-2 sm:pt-3 stagger-1">
         <div aria-label="Pitique Boutique Reformer Pilates" class="inline-flex flex-col items-center">
           <!--
             LOKALE MAP / EIGEN PNG GEBRUIKEN:
@@ -294,19 +390,19 @@
       <!-- =================================================================
            2. CENTRAAL MIDDENSTUK: GROTE WITTE KOP (NEULIS SANS) & WITTE SUBTEKST (ALGA)
            ================================================================= -->
-      <section class="my-auto py-10 sm:py-14 flex flex-col items-center text-center max-w-6xl mx-auto w-full">
+      <section class="my-auto py-12 sm:py-16 flex flex-col items-center text-center max-w-5xl mx-auto w-full">
 
-        <!-- Grote, dikke witte hoofdtekst in Neulis Sans -->
-        <h1 class="hero-headline lowercase stagger-2">
+        <!-- Grote, dikke witte hoofdtekst in Neulis Sans met subtiele letter-animatie -->
+        <h1 id="heroHeadline" class="hero-headline lowercase stagger-2" aria-label="the best is yet to come..">
           the best is yet to come..
         </h1>
 
-        <!-- Gecorrigeerde tweezinnige Nederlandse introductie in puur wit & groter (Alga) -->
-        <p class="intro-alga max-w-[790px] mx-auto mt-7 sm:mt-9 px-2 stagger-3">
-          In een monumentale werfkelder aan de Utrechtse gracht openen wij, Rosa en Bibi, twee zussen, binnenkort onze Reformer Pilates studio. Onder onze filosofie creëren we een zachte, energieke plek zonder gepush, waar je op jouw eigen tempo opdaagt voor blijvende kracht, balans en groei.
+        <!-- Gecorrigeerde tweezinnige Engelse introductie in puur wit & groter (Alga) -->
+        <p class="intro-alga max-w-[740px] mx-auto mt-8 sm:mt-10 px-2 stagger-3">
+          In a monumental canal cellar along the Utrecht wharf, we—Rosa and Bibi, two sisters—are soon opening our Reformer Pilates studio. Guided by our philosophy, we're creating a gentle, energizing space without pressure, where you show up at your own pace for lasting strength, balance, and growth.
         </p>
 
-        <!-- Warme boutique bruine Instagram-knop (zonder e-mailformulier of mail) -->
+        <!-- Beige boutique Instagram-knop met warme bruine tekst -->
         <div class="mt-9 sm:mt-11 stagger-4">
           <a
             href="https://www.instagram.com/studio.pitique/"
@@ -314,7 +410,7 @@
             rel="noopener noreferrer"
             class="signup-btn inline-flex items-center justify-center px-8 py-4"
           >
-            Volg @studio.pitique op Instagram
+            Follow @studio.pitique
           </a>
         </div>
 
@@ -323,22 +419,92 @@
       <!-- =================================================================
            3. ONDERSTE BALK: LINKS ALLEEN OUDEGRACHT 399 AAN DE WERF • UTRECHT
            ================================================================= -->
-      <footer class="w-full border-t border-white/40 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left font-neulis text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.08em] text-white stagger-5">
+      <footer class="w-full border-t border-[#faf6ee]/45 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left font-neulis text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.08em] text-white stagger-5">
         <span>Oudegracht 399 aan de werf • utrecht</span>
 
-        <div class="flex items-center gap-5 text-white/95">
-          <a
-            href="https://www.instagram.com/studio.pitique/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:underline underline-offset-4 transition-opacity hover:opacity-85"
-          >
-            @studio.pitique
-          </a>
-        </div>
+        <a
+          href="https://www.instagram.com/studio.pitique/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:underline underline-offset-4 transition-opacity hover:opacity-85"
+        >
+          @studio.pitique
+        </a>
       </footer>
 
     </main>
   </div>
+
+  <script>
+    (function initKineticHeadline() {
+      const headline = document.getElementById('heroHeadline');
+      if (!headline) return;
+
+      const text = (headline.getAttribute('aria-label') || headline.textContent || '').trim();
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      headline.textContent = '';
+
+      const words = text.split(' ');
+      let charIndex = 0;
+
+      words.forEach((word) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'hero-word';
+
+        Array.from(word).forEach((char) => {
+          const span = document.createElement('span');
+          span.className = 'hero-letter';
+          span.setAttribute('aria-hidden', 'true');
+          span.style.setProperty('--letter-delay', `${charIndex * 32}ms`);
+          span.style.setProperty('--drift-x', '0px');
+          span.style.setProperty('--drift-y', '0px');
+          span.textContent = char;
+          wordSpan.appendChild(span);
+          charIndex += 1;
+        });
+
+        headline.appendChild(wordSpan);
+        charIndex += 1;
+      });
+
+      requestAnimationFrame(() => {
+        headline.classList.add('is-ready');
+      });
+
+      if (prefersReducedMotion) return;
+
+      const letters = Array.from(headline.querySelectorAll('.hero-letter'));
+      let rafId = null;
+      let targetX = 0;
+      let targetY = 0;
+
+      function applyPointerDrift() {
+        letters.forEach((letter, idx) => {
+          const factor = ((idx % 5) - 2) * 0.35;
+          const dx = (targetX * factor).toFixed(2);
+          const dy = (targetY * Math.abs(factor) * 0.45).toFixed(2);
+          letter.style.setProperty('--drift-x', `${dx}px`);
+          letter.style.setProperty('--drift-y', `${dy}px`);
+        });
+        rafId = null;
+      }
+
+      headline.addEventListener('pointermove', (event) => {
+        const rect = headline.getBoundingClientRect();
+        const normX = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
+        const normY = ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1;
+        targetX = normX * 6;
+        targetY = normY * 5;
+        if (!rafId) rafId = requestAnimationFrame(applyPointerDrift);
+      });
+
+      headline.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+        if (!rafId) rafId = requestAnimationFrame(applyPointerDrift);
+      });
+    })();
+  </script>
 </body>
 </html>
